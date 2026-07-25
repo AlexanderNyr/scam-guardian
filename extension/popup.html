@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+:root {
+  --paper: #eef0f4; --surface: #fff; --ink: #141820; --ink-soft: #59616e;
+  --rule: #d7dbe3; --high: #8e2f39; --high-wash: #f7e8e9;
+  --mid: #8a6410; --mid-wash: #f8efdb; --neutral: #59616e;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  width: 360px; margin: 0; padding: 14px;
+  background: var(--paper); color: var(--ink);
+  font-family: var(--sans); font-size: 14px; line-height: 1.5;
+}
+.head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.brand { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+.langs { display: flex; gap: 2px; }
+.lang {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+  background: none; border: 1px solid transparent; border-radius: 2px;
+  color: var(--ink-soft); padding: 2px 6px; cursor: pointer;
+}
+.lang[aria-pressed="true"] { color: var(--ink); border-color: var(--rule); background: var(--surface); }
+textarea {
+  width: 100%; min-height: 90px; resize: vertical; padding: 9px 10px;
+  border: 1px solid var(--rule); border-radius: 3px;
+  font-family: var(--mono); font-size: 12px; line-height: 1.5;
+}
+textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.controls { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.action {
+  font-size: 13px; font-weight: 500; background: var(--ink); color: var(--paper);
+  border: none; border-radius: 3px; padding: 7px 16px; cursor: pointer;
+}
+.status { font-size: 12px; color: var(--high); }
+.result { border-top: 1px solid var(--rule); margin-top: 14px; padding-top: 12px; }
+.result[hidden] { display: none; }
+.headline {
+  font-size: 15px; font-weight: 600; padding-left: 10px;
+  border-left: 3px solid var(--neutral); margin-bottom: 12px;
+}
+.result--block .headline { border-left-color: var(--high); }
+.result--confirm .headline { border-left-color: var(--mid); }
+.specimen {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 3px;
+  padding: 9px 10px; font-family: var(--mono); font-size: 12px; line-height: 1.85;
+  white-space: pre-wrap; word-break: break-word; margin-bottom: 6px;
+}
+.mark {
+  font: inherit; color: inherit; cursor: pointer; border: none;
+  background: var(--mid-wash); border-bottom: 2px solid var(--mid);
+  border-radius: 2px 2px 0 0; padding: 1px 2px 0;
+}
+.mark--high { background: var(--high-wash); border-bottom-color: var(--high); }
+.mark--low { background: #e9ecf1; border-bottom-color: var(--neutral); }
+.hint { font-size: 11px; color: var(--ink-soft); margin: 0 0 12px; }
+.hint[hidden] { display: none; }
+.finding {
+  background: var(--surface); border-left: 3px solid var(--neutral);
+  padding: 8px 10px; margin-bottom: 5px; border-radius: 0 3px 3px 0;
+}
+.finding--high { border-left-color: var(--high); }
+.finding--mid { border-left-color: var(--mid); }
+.finding__title { font-weight: 600; font-size: 13px; margin-bottom: 2px; }
+.finding__body { font-size: 12.5px; color: var(--ink-soft); }
+.advice {
+  font-size: 13px; background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 3px; padding: 9px 10px; margin-top: 10px;
+}
+.foot {
+  margin-top: 12px; font-size: 11px; color: var(--ink-soft);
+  border-top: 1px solid var(--rule); padding-top: 8px;
+}
+.foot a { color: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="head">
+    <span class="brand">Scam Guardian</span>
+    <div class="langs">
+      <button type="button" class="lang" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+  </div>
+
+  <textarea id="input" rows="5"></textarea>
+  <div class="controls">
+    <button type="button" class="action" id="check">Check</button>
+    <span class="status" id="status"></span>
+  </div>
+
+  <div class="result" id="result" hidden>
+    <div class="headline" id="headline"></div>
+    <div id="specimen-wrap" hidden>
+      <div class="specimen" id="specimen"></div>
+    </div>
+    <p class="hint" id="hint" hidden></p>
+    <div id="findings"></div>
+    <div class="advice" id="advice"></div>
+  </div>
+
+  <div class="foot">
+    Runs entirely in your browser. Nothing leaves your device.
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

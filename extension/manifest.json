@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Scam Guardian",
+  "version": "0.1.0",
+  "description": "Check a suspicious message without sending it anywhere. Runs entirely in your browser.",
+  "default_locale": "en",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Scam Guardian",
+    "default_icon": {
+      "192": "icons/icon-192.png"
+    }
+  },
+  "icons": {
+    "192": "icons/icon-192.png",
+    "512": "icons/icon-512.png"
+  },
+  "permissions": ["contextMenus"],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
