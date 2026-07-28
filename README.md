@@ -1,3 +1,5 @@
+Live demo: https://scam-guardian.netlify.app · Video: https://youtu.be/YxfqKnz0OZE and https://youtube.com/shorts/ELdE0ddi1_g?feature=share
+
 # scam-guardian
 
 **Check a suspicious message without sending it anywhere.**
