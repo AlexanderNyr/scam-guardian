@@ -69,6 +69,34 @@ const STRINGS = {
     sizeLabel: 'Размер текста',
     sizeNames: ['Обычный текст', 'Крупнее', 'Самый крупный'],
   },
+  tr: {
+    tagline: 'Şüpheli bir mesajı hiçbir yere göndermeden kontrol edin.',
+    lead: 'Emin olmadığınız mesajı yapıştırın. Kontrol burada, bu sekmede yapılır — yapıştırdığınız hiçbir şey cihazınızdan çıkmaz.',
+    placeholder: 'Mesajı buraya yapıştırın…',
+    check: 'Bu mesajı kontrol et',
+    examplesLabel: 'Ya da bir örnek deneyin:',
+    empty: 'Önce bir mesaj yapıştırın, sonra kontrolü çalıştırın.',
+    headline: {
+      block: 'Bu bir dolandırıcılığa benziyor',
+      confirm: 'Burada uyarı işaretleri var',
+      allow: 'Bilinen bir uyarı işareti yok',
+    },
+    advice: {
+      block: 'Para göndermeyin ve hiçbir kodu paylaşmayın. Karşı taraf bankanız olduğunu söylüyorsa görüşmeyi bitirin ve kartınızın arkasındaki numarayı kendiniz arayın.',
+      confirm: 'Yavaşlayın. Size verilen numaradan değil, kendi bulduğunuz bir kanaldan doğrulayın — resmî siteden ya da kartınızın arkasından.',
+      allow: 'Bu kontrol yalnızca bilinen kalıpları arar, yeni bir yöntem fark edilmeden geçebilir. İçinize sinmiyorsa yine de durun.',
+    },
+    whatsHappening: 'Bu mesajda neler oluyor',
+    whatToDo: 'Şimdi ne yapmalı',
+    alsoFound: 'Mesajda ayrıca bulunanlar',
+    technical: 'Teknik ayrıntı',
+    kinds: { url: 'bağlantı', domain: 'alan adı', address: 'cüzdan adresi', phone: 'telefon numarası' },
+    reportsNote: 'bilinen şikayet listelerinde görünüyor',
+    privacy: 'Tamamen tarayıcınızda çalışır. İstek yok, kayıt yok, hesap yok.',
+    hint: 'Açıklamasına gitmek için işaretli bir ifadeye tıklayın.',
+    sizeLabel: 'Yazı boyutu',
+    sizeNames: ['Normal yazı', 'Daha büyük yazı', 'En büyük yazı'],
+  },
 };
 
 const EXAMPLES = {
@@ -98,6 +126,20 @@ const EXAMPLES = {
     {
       label: 'Раздача монет',
       text: 'Бесплатная раздача! Подключите кошелек для получения токенов на sber-airdrop.top. Гарантированный доход для первых участников. Успейте, осталось несколько минут.',
+    },
+  ],
+  tr: [
+    {
+      label: 'Sahte polis araması',
+      text: 'Asayiş Şube Müdürlüğünden Başkomiser Yılmaz. Kimlik bilgileriniz terör örgütünün eline geçti, adınıza hesap açılmış. Soruşturmanın gizliliği var, kimseye söylemeyin. Paranızı güvenli hesaba aktarmanız gerekiyor, telefonu kapatmayın.',
+    },
+    {
+      label: 'Kargo / gümrük',
+      text: 'Paketiniz teslim edilemedi. Ödenmemiş gümrük ücreti nedeniyle dağıtım merkezinde durduruldu. Teslimatı planlayın: kargo-takip-odeme.example.net',
+    },
+    {
+      label: '«Numaram değişti»',
+      text: 'Anne merhaba, telefonum bozuldu bu benim yeni hattım. Acil bir ödeme yapmam lazım ama internet bankacılığıma giremiyorum. Sen benim yerime yatırır mısın, akşam iade ederim.',
     },
   ],
 };

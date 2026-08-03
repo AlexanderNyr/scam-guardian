@@ -15,7 +15,7 @@ const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), '
 const suite = load('./data/evals.json');
 const engines = {};
 
-for (const lang of ['ru', 'en']) {
+for (const lang of ['ru', 'en', 'tr']) {
   const rule = createPatternRule(load(`./data/patterns_${lang}.json`));
   engines[lang] = new Engine([rule, new ScamReportsRule()], policy(), new InMemorySink());
 }

@@ -39,6 +39,34 @@ something already covered, add it to that group rather than making a new one.
 it the way you would say it out loud: what the tactic is, and why a real
 institution would never do it. No jargon, no hedging.
 
+### Citing where a group came from
+
+A dataset file may carry a top-level `sources` array, and each group an optional
+`sources` list of refs into it:
+
+```json
+{
+  "sources": [
+    {
+      "ref": "sikayetvar",
+      "title": "Şikayetvar complaint archive — cargo and SMS fraud",
+      "urls": ["https://www.sikayetvar.com/..."],
+      "note": "Verbatim complaint text the markers were taken from."
+    }
+  ],
+  "groups": [
+    { "id": "delivery_customs", "sources": ["sikayetvar"], "...": "..." }
+  ]
+}
+```
+
+Both fields are optional and ignored by the engine — they exist so a reviewer
+who does not speak the language can check that a group came from somewhere real,
+and so a later contributor can tell an observed phrase from a guessed one. If
+you wrote a group from scams you received yourself, say so in `note` rather than
+inventing a citation; first-hand observation is the better source, it just needs
+to be legible as one.
+
 ### Choosing severity
 
 Severity is a contribution to the picture, not a verdict. The engine combines

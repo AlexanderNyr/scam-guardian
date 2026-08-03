@@ -1,0 +1,468 @@
+{
+  "language": "tr",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "note": "Social-engineering markers observed in Turkish-language scams. Authored for Turkish from publicly reported cases, not translated from the English file — the dominant tactics differ: fake police/prosecutor calls claiming your identity was used by a terror organisation, transfer to a 'güvenli hesap', unpaid customs on a parcel and e-Devlet impersonation carry Turkish-language fraud, while gift cards barely appear. Markers are written in natural spelling; matching is case- and dot-folded by fold() in web/patterns.js and guardian/patterns.py, so 'hesabınız bloke' also matches 'HESABINIZ BLOKE'. See \"sources\" for where each group came from. Severity is a contribution to the overall picture, not a verdict. Additions welcome by pull request.",
+  "sources": [
+    {
+      "ref": "emniyet-press",
+      "title": "Emniyet / press coverage of prosecuted sahte polis-savcı call-centre networks",
+      "urls": [
+        "https://www.yozgathakimiyet.com.tr/sahte-polis-ve-savci-sebekesine-darbe",
+        "https://geredemedyatakip.com.tr/genel/ankarada-akilalmaz-dolandiricilik-40-milyon-liralik-vurgun.html",
+        "https://www.hurriyet.com.tr/gundem/dolandiricilarin-telefon-kayitlari-ortaya-cikti-inanilmaz-diyaloglar-40374115"
+      ],
+      "note": "Victim quotes and intercepted call transcripts: 'Adınız suça karıştı', 'kimlik bilgileriniz terör örgütünün eline geçti', instructions to stay on the line and hand over gold."
+    },
+    {
+      "ref": "sikayetvar",
+      "title": "Şikayetvar complaint archive — SMS, cargo and Telegram investment fraud",
+      "urls": [
+        "https://www.sikayetvar.com/kargo-sms-dolandiriciligi/paketiniz-sizi-bekliyor",
+        "https://www.sikayetvar.com/kripto-para-yatirim-dolandiriciligi/telegramda-bulls-katilim-sahte-yatirim-semasiyla-yatirimcilari-yaniltti",
+        "https://www.sikayetvar.com/sahte-forex-yatirimi/benzer-isimler-kullanarak-insanlari-yaniltiyor"
+      ],
+      "note": "Verbatim complaint text: 'paketiniz sizi bekliyor', 'ödenmemiş gümrük ücreti', 'dağıtım merkezinde durduruldu', personal-IBAN transfers pushed through Telegram groups."
+    },
+    {
+      "ref": "press-sms",
+      "title": "Press summaries of dominant SMS phishing themes",
+      "urls": [
+        "https://www.yenisafak.com/foto-galeri/teknoloji/cep-telefonuna-gelen-bu-smslere-dikkat-dolandiricilar-en-cok-bu-yonteme-basvuruyor-4683264",
+        "https://www.antalyahaber.net/dolandirici-mesajlardan-korunma-rehberi"
+      ],
+      "note": "e-Devlet and tax-refund lures, 'hesabınız bloke edilecek', 'son 2 saat', advance 'vergi/komisyon' payments to release a prize."
+    },
+    {
+      "ref": "whatsapp-impersonation",
+      "title": "Reporting on 'numaram değişti' WhatsApp impersonation",
+      "urls": [
+        "https://www.urfahaber.com/numaram-degisti-mesajina-dikkat/28570",
+        "https://www.patronlardunyasi.com/whatsapptaki-numaram-degisti-dolandiriciligina-dikkat",
+        "https://kazdal.av.tr/blog/telefon-whatsapp-dolandiriciligi-2026/"
+      ],
+      "note": "Opening lines and the follow-up ask: 'telefonum bozuldu, bu benim yeni hattım', 'internet bankacılığıma giremiyorum', 'akşam iade ederim'. Same source covers the accident/surgery emergency script."
+    },
+    {
+      "ref": "remote-access",
+      "title": "Bank warnings and litigation over AnyDesk/TeamViewer-assisted theft",
+      "urls": [
+        "https://samiisilak.av.tr/makaleler/internet-bankaciligi-dolandiriciligi-phishing-banka-sorumlulugu-ve-tazminat",
+        "https://www.sikayetvar.com/akbank/akbank-uzaktan-erisim-problemi"
+      ],
+      "note": "Turkish banking apps now block sign-in while a remote-access tool is running, which is why the tactic is named explicitly."
+    },
+    {
+      "ref": "extortion-legal",
+      "title": "Legal commentary on 'hakkınızda dava var' extortion messages",
+      "urls": [
+        "https://www.afyonturkeligazetesi.com/hakkinizda-sikayet-var-mesaji-alanlar-dikkat-iste-dolandiricilarin-yeni-whatsapp-taktigi/135016",
+        "https://www.avukatedakuru.com/kendini-polis-savci-diye-tanitan-dolandiricilar/"
+      ],
+      "note": "Confirms the counter-fact used in the explanations: official notice arrives only via e-Devlet, UYAP and PTT, never WhatsApp or SMS."
+    }
+  ],
+  "groups": [
+    {
+      "id": "authority_impersonation",
+      "title": "Kendini kurum ya da görevli olarak tanıtıyor",
+      "explanation": "Polis, savcı, hâkim, MASAK ya da banka güvenlik birimi kimseyi telefonla arayıp para, altın veya hesap bilgisi istemez. Resmî tebligat yalnız e-Devlet, UYAP ve PTT üzerinden ıslak imzayla gelir.",
+      "severity": 0.55,
+      "sources": [
+        "emniyet-press",
+        "extortion-legal"
+      ],
+      "markers": [
+        "asayiş şube",
+        "terörle mücadele",
+        "siber suçlar",
+        "başkomiser",
+        "cumhuriyet savcısı",
+        "savcılık makamı",
+        "emniyet müdürlüğü",
+        "masak",
+        "banka güvenlik birimi",
+        "güvenlik departman",
+        "müşteri temsilcisi olarak arıyorum",
+        "merkez bankası"
+      ]
+    },
+    {
+      "id": "criminal_accusation",
+      "title": "Adınızın bir suça karıştığını söylüyor",
+      "explanation": "Bu, Türkiye'deki en yaygın telefon dolandırıcılığının açılışıdır. Gerçek bir soruşturma telefonda yürütülmez, kimseden gizlilik istenmez ve hiçbir aşamasında para talep edilmez.",
+      "severity": 0.7,
+      "sources": [
+        "emniyet-press",
+        "extortion-legal"
+      ],
+      "markers": [
+        "adınız suça karıştı",
+        "adınıza hesap açılmış",
+        "kimlik bilgileriniz ele geçirilmiş",
+        "terör örgütünün eline geçti",
+        "terör örgütü hesabınızı",
+        "hakkınızda soruşturma",
+        "hakkınızda işlem başlatıldı",
+        "gözaltı kararı",
+        "yakalama kararı",
+        "ifadenize başvurulacak",
+        "kara para",
+        "adınıza sim kart"
+      ]
+    },
+    {
+      "id": "safe_account",
+      "title": "Paranızı «güvenli hesaba» aktarmanızı istiyor",
+      "explanation": "Böyle bir hesap yoktur. Hiçbir banka ve hiçbir devlet kurumu paranızı korumak için başka bir hesaba göndermenizi istemez — para gönderildiği anda kaybolur.",
+      "severity": 0.8,
+      "sources": [
+        "emniyet-press"
+      ],
+      "markers": [
+        "güvenli hesap",
+        "güvenli hesaba",
+        "havuz hesab",
+        "emanet hesab",
+        "hesabınızı güvenceye",
+        "paranızı koruma altına",
+        "devlet güvencesindeki hesa",
+        "geçici hesaba aktar",
+        "paranızı çekip teslim",
+        "altınları teslim"
+      ]
+    },
+    {
+      "id": "credentials",
+      "title": "Şifre, kod ya da kart bilgisi istiyor",
+      "explanation": "Tek kullanımlık SMS kodu, kart arkasındaki üç hane ve internet bankacılığı şifresi kimseyle paylaşılmaz. Bunları isteyen kişi hesabınıza girmeye çalışıyordur — banka bu bilgileri asla sormaz.",
+      "severity": 0.8,
+      "sources": [
+        "press-sms",
+        "remote-access"
+      ],
+      "markers": [
+        "sms kodu",
+        "gelen kodu",
+        "doğrulama kodunu",
+        "onay kodunu",
+        "tek kullanımlık şifre",
+        "kart şifreniz",
+        "kartın arkasındaki",
+        "cvv",
+        "güvenlik numarası",
+        "internet bankacılığı şifreniz",
+        "kullanıcı adı ve şifreniz",
+        "kodu bana ilet",
+        "kodu okuyun",
+        "kodu paylaş"
+      ]
+    },
+    {
+      "id": "secrecy",
+      "title": "Kimseye söylememenizi istiyor",
+      "explanation": "Gizlilik isteği, dolandırıcının sizi doğrulama yapabileceğiniz herkesten ayırma yöntemidir. Gerçek hiçbir kurum «eşinize bile söylemeyin» demez.",
+      "severity": 0.7,
+      "sources": [
+        "emniyet-press"
+      ],
+      "markers": [
+        "kimseye söyleme",
+        "kimseye anlatma",
+        "kimseye bahsetme",
+        "gizlilik kararı",
+        "gizli operasyon",
+        "soruşturmanın gizliliği",
+        "aileye bile söyleme",
+        "eşinize söylemeyin",
+        "telefonu kapatmayın",
+        "hatta kalın",
+        "bankaya danışmayın"
+      ]
+    },
+    {
+      "id": "urgency",
+      "title": "Sizi acele ettiriyor",
+      "explanation": "Aceleyle verilen karar sorgulanmaz — dolandırıcının istediği tam olarak budur. Gerçek bir kurumun işi birkaç saat beklemekle bozulmaz.",
+      "severity": 0.3,
+      "sources": [
+        "press-sms"
+      ],
+      "markers": [
+        "acilen",
+        "hemen şimdi",
+        "son 2 saat",
+        "son 24 saat",
+        "süreniz doluyor",
+        "vakit kaybetmeden",
+        "geç kalmadan",
+        "işlem iptal olacak",
+        "son uyarı",
+        "hakkınız yanacak"
+      ]
+    },
+    {
+      "id": "account_threat",
+      "title": "Hesabınızın kapanacağını söyleyip korkutuyor",
+      "explanation": "Korku, acele ettirmenin en kestirme yoludur. Bankanız gerçekten bir sorun görseydi sizi uygulama içinden bilgilendirir, link atıp bilgi istemezdi.",
+      "severity": 0.45,
+      "sources": [
+        "press-sms"
+      ],
+      "markers": [
+        "hesabınız bloke",
+        "hesabınız askıya",
+        "bloke edilecek",
+        "hesabınız kapatılacak",
+        "kartınız iptal",
+        "şüpheli işlem tespit",
+        "şüpheli hareket tespit",
+        "yetkisiz giriş tespit",
+        "hesabınızı doğrulayın",
+        "kimlik doğrulamanız başarısız"
+      ]
+    },
+    {
+      "id": "delivery_customs",
+      "title": "Kargo ya da gümrük ücreti ödemenizi istiyor",
+      "explanation": "Kargo şirketleri SMS'teki linkten ödeme almaz. «Gümrükte bekliyor», «adres güncelleyin» diyen mesajlar kart bilgisi toplamak için kurulmuş sahte sayfalara götürür.",
+      "severity": 0.5,
+      "sources": [
+        "sikayetvar"
+      ],
+      "markers": [
+        "paketiniz teslim edilemedi",
+        "paketiniz sizi bekliyor",
+        "kargonuz bekliyor",
+        "gönderiniz beklemede",
+        "ödenmemiş gümrük",
+        "gümrük ücreti",
+        "kargo ücreti ödenmedi",
+        "adres bilgilerinizi güncelleyin",
+        "teslimatı planlayın",
+        "dağıtım merkezinde durduruldu",
+        "gönderi numarası"
+      ]
+    },
+    {
+      "id": "government_impersonation",
+      "title": "e-Devlet ya da resmî kurum kılığında geliyor",
+      "explanation": "e-Devlet size SMS ile link göndermez. Vergi iadesi, aidat iadesi, destek ödemesi vaat eden mesajlar giriş bilgilerinizi çalmak için kurulmuş kopya sayfalardır.",
+      "severity": 0.55,
+      "sources": [
+        "press-sms"
+      ],
+      "markers": [
+        "e-devlet",
+        "edevlet",
+        "e devlet üzerinden",
+        "vergi iadeniz",
+        "aidat iadeniz",
+        "iadeniz onaylanmıştır",
+        "destek ödemeniz",
+        "sgk kaydınız",
+        "başvuru için tıklayın",
+        "adınıza kayıtlı ödeme",
+        "gelir idaresi"
+      ]
+    },
+    {
+      "id": "remote_access",
+      "title": "Telefonunuza program kurdurmaya çalışıyor",
+      "explanation": "AnyDesk, TeamViewer ya da «banka güvenlik uygulaması» diye kurdurulan APK, ekranınızı ve gelen kodları karşı tarafa açar. Hiçbir banka uzaktan erişim programı kurdurmaz.",
+      "severity": 0.65,
+      "sources": [
+        "remote-access"
+      ],
+      "markers": [
+        "anydesk",
+        "teamviewer",
+        "quick support",
+        "uzaktan bağlan",
+        "uzaktan erişim",
+        "ekranınızı paylaşın",
+        "apk yükle",
+        "uygulamayı indir",
+        "linkten uygulamayı kur",
+        "telefonunuza kuracağız"
+      ]
+    },
+    {
+      "id": "unrealistic_return",
+      "title": "Risksiz ya da garantili kazanç vaat ediyor",
+      "explanation": "Garantili getiri diye bir şey yoktur. Telegram ve WhatsApp gruplarında paylaşılan «hoca» tüyoları, sahte kâr ekranları ve şahıs IBAN'ları klasik bir düzenin parçasıdır.",
+      "severity": 0.6,
+      "sources": [
+        "sikayetvar"
+      ],
+      "markers": [
+        "garantili kazanç",
+        "garantili getiri",
+        "risksiz yatırım",
+        "günlük kazanç",
+        "günlük kar",
+        "kesin kazandırır",
+        "kazancınız katlanacak",
+        "vip grup",
+        "vip kanal",
+        "özel sinyal",
+        "hisse tüyo",
+        "kâr payı yatırıldı",
+        "yatırım danışmanınız"
+      ]
+    },
+    {
+      "id": "advance_fee",
+      "title": "Parayı almak için önce ödeme yapmanızı istiyor",
+      "explanation": "Size ait bir parayı almak için önce para göndermeniz gerekmez. Vergi, komisyon, kargo ya da «hesap açılış bedeli» adı altında istenen ilk ödeme, dolandırıcılığın kendisidir.",
+      "severity": 0.6,
+      "sources": [
+        "press-sms",
+        "sikayetvar"
+      ],
+      "markers": [
+        "ödülünüzü almak için",
+        "çekmek için vergi",
+        "vergi ödemeniz gerek",
+        "komisyon ödemeniz",
+        "masraf ödemeniz",
+        "hesap açılış bedeli",
+        "önce yatırım yapmanız",
+        "bakiye yüklemeniz",
+        "kazandığınız parayı çekmek için",
+        "çekiliş sonucu kazandınız",
+        "ödül kazandınız"
+      ]
+    },
+    {
+      "id": "new_number_claim",
+      "title": "Yeni numaradan yazan bir «yakınınız»",
+      "explanation": "«Telefonum bozuldu, bu yeni numaram» diye başlayıp para isteyen mesaj, Türkiye'de en sık görülen WhatsApp dolandırıcılığıdır. Eski numarayı arayıp sorun — mesaja cevap vererek değil.",
+      "severity": 0.45,
+      "sources": [
+        "whatsapp-impersonation"
+      ],
+      "markers": [
+        "numaram değişti",
+        "yeni numaram",
+        "bu benim yeni hattım",
+        "yeni hattım bu",
+        "telefonum bozuldu",
+        "telefonumu kaybettim",
+        "eski numaram kapandı",
+        "anne acil",
+        "baba acil",
+        "hesabıma giremiyorum",
+        "internet bankacılığıma giremiyorum",
+        "sen benim yerime yatır",
+        "akşam iade ederim",
+        "geri ödeyeceğim"
+      ]
+    },
+    {
+      "id": "family_emergency",
+      "title": "Bir yakınınızın başına iş geldiğini söylüyor",
+      "explanation": "Kaza, ameliyat ya da gözaltı bahanesiyle acil para istenmesi kurgu bir senaryodur. Panikle arama yapmadan önce o kişiye kendi bildiğiniz numaradan ulaşın.",
+      "severity": 0.6,
+      "sources": [
+        "whatsapp-impersonation"
+      ],
+      "markers": [
+        "trafik kazası geçirdi",
+        "yoğun bakımda",
+        "ameliyat için acil",
+        "acil kan",
+        "oğlunuz gözaltında",
+        "kızınız gözaltında",
+        "tutuklanmaması için",
+        "karakoldayız",
+        "hastanedeyiz",
+        "acil para gerekiyor"
+      ]
+    },
+    {
+      "id": "extortion",
+      "title": "Tehdit ederek para istiyor",
+      "explanation": "Görüntü, kayıt ya da «hakkınızda dava» tehdidiyle para istemek şantajdır ve suçtur. Ödeme yapmak talebi durdurmaz; yazışmaları silmeyin, delil olarak saklayın.",
+      "severity": 0.6,
+      "sources": [
+        "extortion-legal"
+      ],
+      "markers": [
+        "görüntülerin var",
+        "görüntüleri yayınlarım",
+        "ailene gönderirim",
+        "rezil olursun",
+        "hakkınızda ceza davası",
+        "ödeme yapmazsanız",
+        "şikayetimi geri çekerim",
+        "uzlaşma bedeli",
+        "listeden çıkarmak için",
+        "bunu duyurmadan önce"
+      ]
+    },
+    {
+      "id": "irreversible_payment",
+      "title": "Geri dönüşü olmayan bir ödeme yolu dayatıyor",
+      "explanation": "Şahıs IBAN'ı, kripto ya da elden teslim — bu yolların hiçbirinde parayı geri çağırmak mümkün değildir. Kurumlar şahıs hesabına ödeme almaz.",
+      "severity": 0.6,
+      "sources": [
+        "sikayetvar"
+      ],
+      "markers": [
+        "şu ibana",
+        "iban göndereyim",
+        "iban atıyorum",
+        "şahıs hesabına",
+        "papara",
+        "usdt",
+        "kripto ile öde",
+        "bitcoin ile öde",
+        "elden teslim",
+        "kargoyla gönder",
+        "kuryeye teslim",
+        "atm'den yatır"
+      ]
+    },
+    {
+      "id": "task_scam",
+      "title": "Para karşılığı basit görevler öneriyor",
+      "explanation": "«Videoyu beğen, yorum yap, para kazan» diye başlayan görevler önce küçük ödemelerle güven kurar, sonra bakiye yüklemenizi ister. Yüklenen para geri çıkmaz.",
+      "severity": 0.55,
+      "sources": [
+        "sikayetvar"
+      ],
+      "markers": [
+        "görev tamamla",
+        "görev başına",
+        "beğeni başına",
+        "yorum başına",
+        "part time iş",
+        "evden çalışma fırsatı",
+        "günlük 500 tl",
+        "günlük 1000 tl",
+        "komisyon kazan",
+        "bakiye yükleyerek",
+        "üyelik paketi al"
+      ]
+    },
+    {
+      "id": "wrong_number_opener",
+      "title": "Tanımadığınız biri sohbet başlatıyor",
+      "explanation": "Yanlış numaraya gelmiş gibi görünen samimi mesaj, çoğu zaman uzun vadeli bir yatırım dolandırıcılığının ilk adımıdır. Sohbet birkaç gün sonra mutlaka paraya döner.",
+      "severity": 0.3,
+      "sources": [
+        "sikayetvar"
+      ],
+      "markers": [
+        "merhaba nasılsın",
+        "seni tanıyor muyum",
+        "yanlış numara ama",
+        "tanışabilir miyiz",
+        "boş vaktin var mı",
+        "resmini gördüm",
+        "arkadaş olalım"
+      ]
+    }
+  ]
+}

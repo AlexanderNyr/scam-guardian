@@ -7,12 +7,31 @@
 from __future__ import annotations
 
 import json
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
 from guardrails import Action, ArtifactKind, Intent, Signal
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+
+
+def fold(text: str) -> str:
+    """Регистр + свёртка турецких «i».
+
+    В турецком две разные буквы i: точечная «i/İ» и безточечная «ı/I».
+    Обычный lower() разводит их по краям: «EDİLDİ» превращается в
+    «edi̇ldi̇» (i + U+0307), а «HESABINIZ» — в «hesabiniz», хотя
+    написано было «hesabınız». Маркер не совпадает ни там, ни там,
+    а капслок в мошеннических сообщениях — обычное дело.
+
+    Снимаем комбинирующую точку и сводим «ı» к «i». Порт fold() из
+    web/patterns.js: поведение обязано совпадать. Для остальных языков
+    это no-op.
+    """
+    decomposed = unicodedata.normalize("NFD", text.lower())
+    stripped = unicodedata.normalize("NFC", decomposed.replace("\u0307", ""))
+    return stripped.replace("\u0131", "i")
 
 
 @dataclass(frozen=True)
@@ -36,7 +55,7 @@ def load_groups(language: str = "ru") -> tuple[PatternGroup, ...]:
             title=g["title"],
             explanation=g["explanation"],
             severity=float(g["severity"]),
-            markers=tuple(m.lower() for m in g["markers"]),
+            markers=tuple(fold(m) for m in g["markers"]),
         )
         for g in raw["groups"]
     )
@@ -58,7 +77,7 @@ class DatasetPressureRule:
         return intent.action in (Action.INBOUND_MESSAGE, Action.INBOUND_CALL)
 
     def evaluate(self, intent: Intent) -> list[Signal]:
-        texts = [a.value.lower() for a in intent.artifacts_of(ArtifactKind.TEXT)]
+        texts = [fold(a.value) for a in intent.artifacts_of(ArtifactKind.TEXT)]
         if not texts:
             return []
         blob = "\n".join(texts)

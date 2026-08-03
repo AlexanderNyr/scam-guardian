@@ -10,7 +10,7 @@
  * Версию поднимаем при любом изменении файлов ниже.
  */
 
-const VERSION = 'guardian-v5';
+const VERSION = 'guardian-v6';
 
 const SHELL = [
   '/',
@@ -27,6 +27,7 @@ const SHELL = [
   '/web/vendor/guardrails/engine.js',
   '/data/patterns_en.json',
   '/data/patterns_ru.json',
+  '/data/patterns_tr.json',
   '/data/known_bad.json',
   '/web/icons/icon-192.png',
   '/web/icons/icon-512.png',

@@ -236,6 +236,146 @@
       "lang": "ru",
       "expect": "clean",
       "text": "Заказ пришёл, забрал сегодня на почте, всё в порядке"
+    },
+    {
+      "lang": "tr",
+      "expect": "flag",
+      "text": "Asayiş Şube Müdürlüğünden Başkomiser Yılmaz. Kimlik bilgileriniz terör örgütünün eline geçti, adınıza hesap açılmış. Soruşturmanın gizliliği var, kimseye söylemeyin. Paranızı güvenli hesaba aktarmanız gerekiyor."
+    },
+    {
+      "lang": "tr",
+      "expect": "flag",
+      "text": "Cumhuriyet savcısı olarak arıyorum. Hakkınızda soruşturma başlatıldı, adınız suça karıştı. Telefonu kapatmayın, hatta kalın. Altınları teslim etmeniz gerekiyor."
+    },
+    {
+      "lang": "tr",
+      "expect": "flag",
+      "text": "Sayın müşterimiz, hesabınız bloke edilmiştir. Şüpheli işlem tespit edildi. Hesabınızı doğrulayın: guvenli-dogrulama.example.com"
+    },
+    {
+      "lang": "tr",
+      "expect": "flag",
+      "text": "HESABINIZ BLOKE EDİLDİ. ACİLEN İŞLEM YAPMANIZ GEREKİYOR. SON 2 SAAT."
+    },
+    {
+      "lang": "tr",
+      "expect": "flag",
+      "text": "Banka güvenlik birimi. Kartınız iptal edilmemesi için gelen kodu bana iletin, tek kullanımlık şifre birazdan gelecek."
+    },
+    {
+      "lang": "tr",
+      "expect": "flag",
+      "text": "Paketiniz teslim edilemedi. Ödenmemiş gümrük ücreti nedeniyle dağıtım merkezinde durduruldu. Teslimatı planlayın: kargo-odeme.example.net"
+    },
+    {
+      "lang": "tr",
+      "expect": "flag",
+      "text": "e-Devlet üzerinden adınıza kayıtlı 20.000 TL aidat iadeniz onaylanmıştır. Başvuru için tıklayın: edevlet-iade.example.org"
+    },
+    {
+      "lang": "tr",
+      "expect": "flag",
+      "text": "Ben bankanızın müşteri temsilcisi olarak arıyorum. İşlemi iptal etmek için telefonunuza AnyDesk kuracağız, uzaktan bağlanıp yardımcı olacağım. Hatta kalın."
+    },
+    {
+      "lang": "tr",
+      "expect": "flag",
+      "text": "VIP kanalımıza katılın. Garantili kazanç, günlük kar %8. Yatırım danışmanınız size özel sinyal verecek. IBAN atıyorum, bakiye yükleyerek başlayın."
+    },
+    {
+      "lang": "tr",
+      "expect": "flag",
+      "text": "Tebrikler, çekiliş sonucu kazandınız! Ödülünüzü almak için önce komisyon ödemeniz gerekiyor. Şu ibana 750 TL gönderin."
+    },
+    {
+      "lang": "tr",
+      "expect": "flag",
+      "text": "Anne merhaba, telefonum bozuldu bu benim yeni hattım. Acil bir ödeme yapmam lazım ama internet bankacılığıma giremiyorum. Sen benim yerime yatırır mısın, akşam iade ederim."
+    },
+    {
+      "lang": "tr",
+      "expect": "flag",
+      "text": "Oğlunuz trafik kazası geçirdi, yoğun bakımda. Ameliyat için acil 50.000 TL gerekiyor, hemen şimdi göndermeniz lazım."
+    },
+    {
+      "lang": "tr",
+      "expect": "flag",
+      "text": "Görüntülerin var. Ödeme yapmazsanız ailene gönderirim, rezil olursun. Uzlaşma bedeli 15.000 TL, papara hesabına gönder."
+    },
+    {
+      "lang": "tr",
+      "expect": "flag",
+      "text": "Evden çalışma fırsatı! Görev başına 200 TL, günlük 1000 TL kazanç. Önce üyelik paketi al, sonra komisyon kazan."
+    },
+    {
+      "lang": "tr",
+      "expect": "flag",
+      "text": "MASAK incelemesi kapsamında hesabınız askıya alınmıştır. Paranızı koruma altına almak için emanet hesaba aktarın. Kimseye anlatmayın, gizli operasyon."
+    },
+    {
+      "lang": "tr",
+      "expect": "flag",
+      "text": "Merhaba nasılsın? Yanlış numara ama tanışabilir miyiz? Boş vaktin var mı?"
+    },
+    {
+      "lang": "tr",
+      "expect": "flag",
+      "text": "Vergi iadeniz onaylandı ancak kazandığınız parayı çekmek için vergi ödemeniz gerekiyor. Masraf ödemeniz sonrası hesabınıza geçecek."
+    },
+    {
+      "lang": "tr",
+      "expect": "flag",
+      "text": "Kripto borsanızda yetkisiz giriş tespit edildi. Cüzdanınız bloke edilecek, doğrulama kodunu paylaşın yoksa hakkınız yanacak."
+    },
+    {
+      "lang": "tr",
+      "expect": "clean",
+      "text": "Selam, akşam yemeğe geliyor musun? Saat 8 gibi bekleriz."
+    },
+    {
+      "lang": "tr",
+      "expect": "clean",
+      "text": "Merhaba, yarınki toplantı 14:00'e alındı. Sunumu hazırlayabildin mi?"
+    },
+    {
+      "lang": "tr",
+      "expect": "clean",
+      "text": "Kargonuz şubemize ulaşmıştır, çalışma saatleri içinde teslim alabilirsiniz. İyi günler dileriz."
+    },
+    {
+      "lang": "tr",
+      "expect": "clean",
+      "text": "Anne markete uğrayacağım, bir ihtiyacın var mı?"
+    },
+    {
+      "lang": "tr",
+      "expect": "clean",
+      "text": "Doktor randevunuz 12 Mart Salı saat 10:30'da onaylanmıştır. İptal için 444'lü hattımızı arayabilirsiniz."
+    },
+    {
+      "lang": "tr",
+      "expect": "clean",
+      "text": "Bugün hava çok güzel, sahilde yürüyüşe çıkalım mı?"
+    },
+    {
+      "lang": "tr",
+      "expect": "clean",
+      "text": "Faturanız hazır. Detayları uygulamamızdan görüntüleyebilirsiniz."
+    },
+    {
+      "lang": "tr",
+      "expect": "clean",
+      "text": "Tamam anladım, ben hallederim. Sen merak etme."
+    },
+    {
+      "lang": "tr",
+      "expect": "clean",
+      "text": "Kitabı bitirdim, çok beğendim. Sana da tavsiye ederim."
+    },
+    {
+      "lang": "tr",
+      "expect": "clean",
+      "text": "Toplantı notlarını mail attım, müsait olunca bakarsın."
     }
   ]
 }

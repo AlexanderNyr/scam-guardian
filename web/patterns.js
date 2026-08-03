@@ -10,6 +10,26 @@ import { Action, ArtifactKind, artifactsOf, signal } from './vendor/guardrails/i
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+/**
+ * Регистр + свёртка турецких «i».
+ *
+ * В турецком две разные буквы i: точечная «i/İ» и безточечная «ı/I».
+ * Обычный toLowerCase() разводит их по краям: «EDİLDİ» превращается
+ * в «edi̇ldi̇» (i + U+0307), а «HESABINIZ» — в «hesabiniz», хотя
+ * написано было «hesabınız». Маркер не совпадает ни там, ни там,
+ * а капслок в мошеннических сообщениях — обычное дело.
+ *
+ * Снимаем комбинирующую точку и сводим «ı» к «i»: обе формы сходятся
+ * к одному написанию. Для остальных языков это no-op — ни один из
+ * 391 маркера ru/en не затрагивается.
+ */
+const fold = (s) => s
+  .toLowerCase()
+  .normalize('NFD')
+  .replace(/\u0307/g, '')
+  .normalize('NFC')
+  .replace(/ı/g, 'i');
+
 export function createPatternRule(dataset) {
   const groups = dataset.groups.map((g) => ({
     id: g.id,
@@ -29,13 +49,13 @@ export function createPatternRule(dataset) {
     },
 
     evaluate(intentObj) {
-      const texts = artifactsOf(intentObj, ArtifactKind.TEXT).map((a) => a.value.toLowerCase());
+      const texts = artifactsOf(intentObj, ArtifactKind.TEXT).map((a) => fold(a.value));
       if (texts.length === 0) return [];
       const blob = texts.join('\n');
 
       const out = [];
       for (const group of groups) {
-        const hits = group.markers.filter((m) => blob.includes(m.toLowerCase()));
+        const hits = group.markers.filter((m) => blob.includes(fold(m)));
         if (hits.length === 0) continue;
         out.push(signal({
           code: `pressure_dataset:${group.id}`,
